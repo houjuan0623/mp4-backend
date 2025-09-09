@@ -4,27 +4,11 @@
 
 - java: 21
 - springboot: 3.5.5
-- geadle: 8.14.3
-- minio: 
-    > server install(ubuntu):
-    >
-    > - wget https://dl.min.io/aistor/minio/release/linux-amd64/minio_20250829212749.0.0_amd64.deb
-    > - sudo dpkg -i minio_20250829212749.0.0_amd64.deb
-    > - minio --version
-    >
-    > client install(ubuntu):
-    > 
-    > - wget https://dl.min.io/aistor/mc/release/linux-amd64/mcli_20250829213041.0.0_amd64.deb
-    > - sudo dpkg -i mcli_20250829213041.0.0_amd64.deb
-    > - mcli --version
-    >
-    > kms install(ubuntu):
-    > - wget https://dl.min.io/aistor/minkms/release/linux-amd64/minkms
-    > - chmod +x minkms
-    > - ./minkms --version
+- gradle: 8.14.3
+- minio: RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)
+- kes: 2025-03-12T09-35-18Z(commit-id=3516828509b215fe55dde6676f219f79f101aea8)
 
 ### build.gradle
 ---
 添加依赖：`implementation 'io.minio:minio:8.4.3'` 
-
 
