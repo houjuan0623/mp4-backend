@@ -23,5 +23,8 @@
     > - chmod +x minkms
     > - ./minkms --version
 
+### build.gradle
+---
+添加依赖：`implementation 'io.minio:minio:8.4.3'` 
 
 
