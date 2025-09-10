@@ -156,3 +156,10 @@
     minio/minio server /disk{1...4} --console-address ":9001"
     ```
 
+## 配置 ffmpeg
+
+1. `sudo apt update`
+2. `sudo apt install ffmpeg`
+3. `ffmpeg -version`
+
+目前ubuntu用的源是 "mirrors.aliyun.com"，下载的ffmpeg的版本为 4.4.2-0ubuntu0.22.04.1
