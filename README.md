@@ -55,27 +55,27 @@
     # 1. 创建自签名的根证书颁发机构 (CA)
     openssl genrsa -out rootCA.key 4096
     openssl req -x509 -new -nodes -key rootCA.key -sha256 -days 3650 -out rootCA.crt \
-    -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/CN=MinIO Root CA"
+      -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/CN=MinIO Root CA"
 
     # 2. 生成 KES 服务器的私钥和证书签名请求 (CSR)
     openssl genrsa -out kes-server.key 4096
     openssl req -new -key kes-server.key -out kes-server.csr \
-    -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/CN=kes-server"
+      -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/CN=kes-server"
 
     # 3. 使用我们的 CA 签署 KES 服务器的证书，并添加 SAN 字段
     openssl x509 -req -in kes-server.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial \
-    -out kes-server.crt -days 3650 -sha256 \
-    -extfile <(printf "subjectAltName=DNS:kes-server,DNS:localhost,IP:127.0.0.1")
+      -out kes-server.crt -days 3650 -sha256 \
+      -extfile <(printf "subjectAltName=DNS:kes-server,DNS:localhost,IP:127.0.0.1")
 
     # 4. 生成 MinIO 客户端的私钥和证书签名请求 (CSR)
     # 注意：这里的 CN (Common Name) 就是 MinIO 的默认身份
     openssl genrsa -out minio-client.key 4096
     openssl req -new -key minio-client.key -out minio-client.csr \
-    -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/OU=MinIO/CN=minio"
+      -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/OU=MinIO/CN=minio"
 
     # 5. 使用我们的 CA 签署 MinIO 客户端的证书
     openssl x509 -req -in minio-client.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial \
-    -out minio-client.crt -days 3650 -sha256
+      -out minio-client.crt -days 3650 -sha256
     ```
 
     2.2. **创建 KES 配置文件**
@@ -97,7 +97,6 @@
     tls:
       key: /kes-config/certs/kes-server.key
       cert: /kes-config/certs/kes-server.crt
-      # CA 证书，用于验证客户端证书
       ca: /kes-config/certs/rootCA.crt
 
     # 策略配置
@@ -111,7 +110,8 @@
         - /v1/status
         - /v1/metrics
         # 身份标识: 现在它匹配 MinIO 客户端证书的 Subject
-        identity: 'C=US,ST=California,L=Palo Alto,O=MinIO,OU=MinIO,CN=minio'
+        identities:
+        - 65b57e4a42a2b3951ef1b4358cc284f9f3a3d4969a8a4537aa1c33d6a09f4ccb
 
     # 密钥存储配置
     keystore:
