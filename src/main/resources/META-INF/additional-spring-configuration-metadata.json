@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "minio.access-key",
+    "type": "java.lang.String",
+    "description": "登录minio server的用户名"
+  },
+  {
+    "name": "minio.secret-key",
+    "type": "java.lang.String",
+    "description": "登录minio server的密码"
+  },
+  {
+    "name": "minio.endpoint",
+    "type": "java.lang.String",
+    "description": "访问minio server的 API 端口"
+  },
+  {
+    "name": "minio.bucket-name",
+    "type": "java.lang.String",
+    "description": "默认创建的bucket名称"
+  },
+  {
+    "name": "minio.secure",
+    "type": "java.lang.String",
+    "description": "是否使用https访问minio server"
+  }
+]}
