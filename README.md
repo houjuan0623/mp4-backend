@@ -84,6 +84,7 @@
     **然后，在`~/minio-kes/certs`文件夹下运行以下 OpenSSL 命令：**
 
     ```
+    ---配置minio server和kes server之间的加密证书---
     # 1. 创建自签名的根证书颁发机构 (CA)
     openssl genrsa -out rootCA.key 4096
     openssl req -x509 -new -nodes -key rootCA.key -sha256 -days 3650 -out rootCA.crt \
@@ -108,6 +109,30 @@
     # 5. 使用我们的 CA 签署 MinIO 客户端的证书
     openssl x509 -req -in minio-client.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial \
       -out minio-client.crt -days 3650 -sha256
+
+    # 注意生成minio-client.crt之后，使用下面的命令获取加密密钥的唯一标识，并将结果配置到config.yml的identities中
+    openssl x509 -in minio-client.crt -pubkey -noout | openssl pkey -pubin -outform DER | openssl dgst -sha256 -binary | xxd -p -c 256
+
+    ---配置java server和minio server之间的加密证书---
+
+    # 6. 生成 MinIO 服务器的私钥和证书签名请求 (CSR)
+    openssl genrsa -out minio-server.key 4096
+    openssl req -new -key minio-server.key -out minio-server.csr \
+      -subj "/C=US/ST=California/L=Palo Alto/O=MinIO/CN=minio-server"
+
+    # 7. 使用我们的 CA 签署 MinIO 服务器的证书，并添加 SAN 字段
+    openssl x509 -req -in minio-server.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial \
+      -out minio-server.crt -days 3650 -sha256 \
+      -extfile <(printf "subjectAltName=DNS:minio-server-secure,DNS:localhost,IP:127.0.0.1")
+
+    # 8. (重要) MinIO 默认在证书目录中寻找名为 private.key 和 public.crt 的文件
+    cp minio-server.key private.key
+    cp minio-server.crt public.crt
+
+    # 9. Spring Boot 应用默认只信任全球公认的证书颁发机构（比如 Let's Encrypt, DigiCert）。而 MinIO 服务器使用的是自己创建的 rootCA 签发的证书，Java 应用默认不认识也不信任它。配置java程序的信任库。truststore.jks 文件扮演的角色就是 TrustStore（信任库）
+    # 注意需更新 application.properties 中的minio.truststore.path和minio.truststore.password
+
+    keytool -importcert -alias minio-ca -file rootCA.crt -keystore truststore.jks -storepass 3.1415926aB -noprompt
     ```
 
     2.2. **创建 KES 配置文件**
