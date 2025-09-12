@@ -23,5 +23,20 @@
     "name": "minio.secure",
     "type": "java.lang.String",
     "description": "是否使用https访问minio server"
+  },
+  {
+    "name": "minio.truststore.path",
+    "type": "java.lang.String",
+    "description": "保存https证书的路径"
+  },
+  {
+    "name": "minio.truststore.password",
+    "type": "java.lang.String",
+    "description": "保存https证书的密码"
+  },
+  {
+    "name": "minio.kms.key-name",
+    "type": "java.lang.String",
+    "description": "A description for 'minio.kms.key-name'"
   }
 ]}
