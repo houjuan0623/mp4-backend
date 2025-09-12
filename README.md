@@ -210,7 +210,7 @@
     -e "MINIO_KMS_KES_CERT_FILE=/certs/minio-client.crt" \
     -e "MINIO_KMS_KES_CAPATH=/certs" \
     -e "MINIO_KMS_KES_KEY_NAME=my-minio-key" \
-    minio/minio server /disk{1...4} --console-address ":9001"
+    minio/minio server /disk{1...4} --console-address ":9001" --certs-dir /certs
     ```
 
 ## 配置 ffmpeg
